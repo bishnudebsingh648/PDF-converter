@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SwiftConvert | Professional File Transformation Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#bc4800",
+                        "surface-dim": "#d9d9e5",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "secondary": "#515f74",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e7e7f3",
+                        "on-primary-container": "#eeefff",
+                        "inverse-on-surface": "#f0f0fb",
+                        "surface-tint": "#0053db",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#b4c5ff",
+                        "secondary-fixed": "#d5e3fc",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-container": "#ffede6",
+                        "primary": "#004ac6",
+                        "surface-container-highest": "#e1e2ed",
+                        "primary-container": "#2563eb",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface": "#faf8ff",
+                        "on-secondary-container": "#57657a",
+                        "on-primary-fixed": "#00174b",
+                        "surface-bright": "#faf8ff",
+                        "on-secondary-fixed-variant": "#3a485b",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "outline": "#737686",
+                        "tertiary": "#943700",
+                        "secondary-fixed-dim": "#b9c7df",
+                        "on-primary": "#ffffff",
+                        "background": "#faf8ff",
+                        "on-tertiary-fixed": "#360f00",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "on-secondary-fixed": "#0d1c2e",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#191b23",
+                        "inverse-surface": "#2e3039",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191b23",
+                        "outline-variant": "#c3c6d7",
+                        "on-surface-variant": "#434655",
+                        "secondary-container": "#d5e3fc",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdbcd",
+                        "surface-variant": "#e1e2ed",
+                        "surface-container": "#ededf9",
+                        "surface-container-low": "#f3f3fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "container-max": "1280px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .tool-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tool-card:hover {
+            transform: translateY(-4px);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="w-full border-b border-outline-variant dark:border-outline bg-surface dark:bg-background shadow-sm dark:shadow-none sticky top-0 z-50">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter flex items-center justify-between h-16">
+<div class="flex items-center gap-xl">
+<span class="text-title-lg font-title-lg font-bold text-primary dark:text-primary-fixed">SwiftConvert</span>
+<div class="hidden md:flex gap-lg">
+<a class="font-label-md text-label-md text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1" href="#">All Tools</a>
+<a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Image Tools</a>
+<a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Document Tools</a>
+<a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Developers</a>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden sm:flex items-center bg-surface-container-low px-sm py-1 rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-outline text-[20px] mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-32 lg:w-48" placeholder="Find a tool..." type="text"/>
+</div>
+<button class="font-label-md text-label-md px-lg py-sm bg-primary text-on-primary rounded-lg hover:opacity-90 active:scale-95 transition-all">Sign In</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative overflow-hidden pt-24 pb-32">
+<div class="absolute inset-0 z-0 pointer-events-none">
+<div class="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-primary-container opacity-5 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-[-10%] right-[-5%] w-[400px] h-[400px] bg-tertiary opacity-5 rounded-full blur-[80px]"></div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter relative z-10 text-center">
+<h1 class="font-display-lg text-display-lg text-on-background mb-lg leading-tight max-w-3xl mx-auto">
+                Any File, Any Format.<br/><span class="text-primary">Instantly Professional.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-xl">
+                The high-performance conversion suite for developers and creative professionals. Privacy-focused, lightning-fast, and completely cloud-native.
+            </p>
+<div class="max-w-2xl mx-auto mb-xl">
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-primary-container rounded-xl blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative flex items-center bg-surface-container-lowest rounded-xl shadow-lg border border-outline-variant p-2">
+<span class="material-symbols-outlined text-outline ml-md" data-icon="search">search</span>
+<input class="flex-grow bg-transparent border-none focus:ring-0 px-md py-lg text-body-lg font-body-lg text-on-surface" placeholder="Search 200+ conversion tools (e.g. PDF to Word, HEIC to JPG)..." type="text"/>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-xl py-lg rounded-lg hover:bg-primary-container transition-colors hidden sm:block">Find Tool</button>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap justify-center gap-md">
+<span class="font-label-sm text-label-sm text-outline px-md py-sm bg-surface-container border border-outline-variant rounded-full">Popular: PDF to JPG</span>
+<span class="font-label-sm text-label-sm text-outline px-md py-sm bg-surface-container border border-outline-variant rounded-full">New: JSON to CSV</span>
+<span class="font-label-sm text-label-sm text-outline px-md py-sm bg-surface-container border border-outline-variant rounded-full">Pro: Bulk Image Resize</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-gutter pb-32">
+<!-- Tool Categories: Image Tools -->
+<section class="mb-32">
+<div class="flex items-center justify-between mb-xl">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-background">Image Tools</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Professional-grade image transformation and optimization.</p>
+</div>
+<a class="text-primary font-label-md text-label-md flex items-center gap-xs hover:underline decoration-2 underline-offset-4" href="#">
+                    View all Image Tools <span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+<!-- Tool Card 1 -->
+<div class="tool-card bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant hover:shadow-md cursor-pointer flex flex-col h-full">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center mb-md text-primary">
+<span class="material-symbols-outlined text-[32px]" data-icon="image">image</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-sm">Image to WebP</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">Convert PNG, JPG, or TIFF to WebP for superior web performance.</p>
+</div>
+<!-- Tool Card 2 -->
+<div class="tool-card bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant hover:shadow-md cursor-pointer flex flex-col h-full">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center mb-md text-secondary">
+<span class="material-symbols-outlined text-[32px]" data-icon="photo_library">photo_library</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-sm">PNG to JPG</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">Compress high-res PNG images into optimized JPEG formats quickly.</p>
+</div>
+<!-- Tool Card 3 -->
+<div class="tool-card bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant hover:shadow-md cursor-pointer flex flex-col h-full">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center mb-md text-tertiary">
+<span class="material-symbols-outlined text-[32px]" data-icon="crop_free">crop_free</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-sm">SVG to PNG</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">Rasterize vector graphics into high-fidelity PNG files with transparency.</p>
+</div>
+<!-- Tool Card 4 -->
+<div class="tool-card bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-outline-variant hover:shadow-md cursor-pointer flex flex-col h-full">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center mb-md text-on-surface">
+<span class="material-symbols-outlined text-[32px]" data-icon="photo_filter">photo_filter</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-sm">HEIC to JPG</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">Batch convert iPhone HEIC photos to universal JPEG format.</p>
+</div>
+</div>
+</section>
+<!-- Tool Categories: Document Tools (Bento Style) -->
+<section class="mb-32">
+<div class="mb-xl">
+<h2 class="font-headline-md text-headline-md text-on-background">Document Tools</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Secure, encrypted document handling and conversion.</p>
+</div>
+<div class="bento-grid">
+<div class="col-span-12 md:col-span-7 bg-primary text-on-primary p-xl rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-xl opacity-20 transform scale-150 group-hover:scale-[1.7] transition-transform duration-700">
+<span class="material-symbols-outlined text-[120px]" data-icon="description">description</span>
+</div>
+<div class="relative z-10 max-w-sm">
+<h3 class="font-headline-md text-headline-md mb-md">All-in-One PDF Suite</h3>
+<p class="font-body-md text-body-md mb-xl opacity-90">Merge, split, compress, and sign PDF documents. Our most powerful toolset for enterprise workflows.</p>
+<button class="bg-on-primary text-primary font-label-md text-label-md px-lg py-sm rounded-lg hover:bg-primary-fixed transition-colors">Launch PDF Suite</button>
+</div>
+</div>
+<div class="col-span-12 md:col-span-5 bg-surface-container-lowest p-xl rounded-xl border border-outline-variant shadow-sm flex flex-col">
+<div class="w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center mb-md text-on-secondary-container">
+<span class="material-symbols-outlined text-[32px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-sm">Word to PDF</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl">Maintain layout, fonts, and images with pixel-perfect accuracy.</p>
+<div class="mt-auto">
+<div class="w-full bg-surface-container rounded-full h-1 mb-base">
+<div class="bg-primary h-1 rounded-full w-2/3"></div>
+</div>
+<p class="font-label-sm text-label-sm text-outline">2.4M files converted this week</p>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-xl rounded-xl border border-outline-variant shadow-sm tool-card">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center mb-md text-tertiary">
+<span class="material-symbols-outlined text-[32px]" data-icon="table_view">table_view</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-sm">Excel to CSV</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Export spreadsheets for database imports with custom encoding.</p>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-xl rounded-xl border border-outline-variant shadow-sm tool-card">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center mb-md text-primary">
+<span class="material-symbols-outlined text-[32px]" data-icon="history_edu">history_edu</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-sm">PDF to Word</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">High-precision OCR to turn static PDFs into editable Word docs.</p>
+</div>
+<div class="col-span-12 md:col-span-4 bg-surface-container-lowest p-xl rounded-xl border border-outline-variant shadow-sm tool-card">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center mb-md text-secondary">
+<span class="material-symbols-outlined text-[32px]" data-icon="article">article</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-sm">TXT to PDF</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Simple formatting for clean, readable document exports.</p>
+</div>
+</div>
+</section>
+<!-- Developer Tools Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+<div class="lg:col-span-5">
+<span class="text-primary font-label-sm text-label-sm font-bold tracking-wider uppercase mb-sm block">API Enabled</span>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-lg">Developer Tools</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl leading-relaxed">
+                    Designed for data engineers and system architects. High-performance parsers for structured data formats with schema validation.
+                </p>
+<ul class="space-y-md mb-xl">
+<li class="flex items-center gap-md font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" data-weight="fill">check_circle</span>
+                        No file size limits for JSON/XML
+                    </li>
+<li class="flex items-center gap-md font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" data-weight="fill">check_circle</span>
+                        Pretty-print or minify output
+                    </li>
+<li class="flex items-center gap-md font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-primary" data-icon="check_circle" data-weight="fill">check_circle</span>
+                        REST API available for automation
+                    </li>
+</ul>
+<button class="bg-on-background text-background font-label-md text-label-md px-xl py-lg rounded-lg hover:opacity-90 transition-opacity">Explore API Docs</button>
+</div>
+<div class="lg:col-span-7">
+<div class="glass-panel p-lg rounded-2xl shadow-xl border border-outline-variant">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<div class="bg-surface p-lg rounded-xl border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="flex items-center gap-md mb-sm">
+<span class="material-symbols-outlined text-primary" data-icon="code">code</span>
+<h4 class="font-label-md text-label-md font-bold">JSON to XML</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lossless data structure transformation with nesting support.</p>
+</div>
+<div class="bg-surface p-lg rounded-xl border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="flex items-center gap-md mb-sm">
+<span class="material-symbols-outlined text-primary" data-icon="data_object">data_object</span>
+<h4 class="font-label-md text-label-md font-bold">XML to JSON</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Convert legacy enterprise feeds into modern readable JSON.</p>
+</div>
+<div class="bg-surface p-lg rounded-xl border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="flex items-center gap-md mb-sm">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<h4 class="font-label-md text-label-md font-bold">YAML to JSON</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Validate and transform config files for CI/CD pipelines.</p>
+</div>
+<div class="bg-surface p-lg rounded-xl border border-outline-variant hover:border-primary transition-colors cursor-pointer group">
+<div class="flex items-center gap-md mb-sm">
+<span class="material-symbols-outlined text-primary" data-icon="javascript">javascript</span>
+<h4 class="font-label-md text-label-md font-bold">SQL to JSON</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dump query results into structured objects for web apps.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Visual Divider/Trust Section -->
+<section class="bg-surface-container-low py-32 border-y border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter flex flex-col md:flex-row items-center gap-xl">
+<div class="flex-1">
+<img alt="Privacy Dashboard" class="rounded-2xl shadow-2xl border border-outline-variant" data-alt="A clean, professional screen showing a file security dashboard with green checkmarks and digital encryption icons. The lighting is soft and corporate, with a focus on white and navy blue tones. The image conveys a sense of trust, security, and high-performance cloud processing for professional document handling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVLD_FMRRhN5svlwRCYqIYLGKSteoVxY9d_IuI5gmXap9bRpDX7Ga820oZzJwXUTk6aWa57FsPSe48bQ2f_ogQiK8fC9GWcSztD95O4PKBgxfpcFQzz1dOyu-pWyN_MhVCdPj0v-VNNFJTmppKjAI0ZNyOcWjI7rGFdbR8_Cq1i0rbHHMX3NKd90ZLS4uCNyhsI7R6T4AGBYjgbD8Nq71IeFLI2S_Sljrj9ELUr4RuAgcnspJNPYTwz0iVVo39NuP5c8KHgr4BTOE"/>
+</div>
+<div class="flex-1">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-lg">Your Data, Strictly Private.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-xl">
+                    We process over 5 million files monthly using end-to-end encryption. All files are automatically deleted from our servers within 1 hour of processing. No exceptions.
+                </p>
+<div class="grid grid-cols-2 gap-lg">
+<div>
+<h4 class="font-title-lg text-title-lg text-primary mb-xs">99.9%</h4>
+<p class="font-label-sm text-label-sm text-outline">Uptime Reliability</p>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg text-primary mb-xs">AES-256</h4>
+<p class="font-label-sm text-label-sm text-outline">Encryption Standard</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full border-t border-outline-variant dark:border-outline bg-surface-container-low dark:bg-surface-container-highest">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter py-xl flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex flex-col items-center md:items-start gap-sm">
+<span class="font-title-lg text-title-lg font-bold text-secondary dark:text-secondary-fixed">SwiftConvert</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 SwiftConvert. Professional file transformation tools.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-xl">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed hover:underline decoration-primary decoration-2 underline-offset-4 transition-all" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed hover:underline decoration-primary decoration-2 underline-offset-4 transition-all" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed hover:underline decoration-primary decoration-2 underline-offset-4 transition-all" href="#">API Documentation</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed hover:underline decoration-primary decoration-2 underline-offset-4 transition-all" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple search interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary');
+        });
+
+        // tool-card interaction
+        document.querySelectorAll('.tool-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 100);
+            });
+        });
+    </script>
+</body></html>
